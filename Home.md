@@ -17,7 +17,6 @@
 | Todas as opções de configuração | [Configurações](Configuracoes) |
 | Resolver erros comuns | [Resolução de Problemas](Resolucao-de-Problemas) |
 | Historial de versões | [Changelog](Changelog) |
-| Compilar a partir do código-fonte | [Compilar](Compilar) |
 
 ---
 

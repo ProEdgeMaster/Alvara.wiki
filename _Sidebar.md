@@ -18,3 +18,4 @@
 **Suporte**
 - [Resolução de Problemas](Resolucao-de-Problemas)
 - [Changelog](Changelog)
+- [Compilar](Compilar)
