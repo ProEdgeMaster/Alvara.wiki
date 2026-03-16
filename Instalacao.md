@@ -12,7 +12,7 @@
 
 ## Instalação para utilizadores finais (recomendada)
 
-1. Descarregue o ficheiro **`Alvara-1.0.4.2-Setup.exe`** na [página de releases](https://github.com/ProEdgeMaster/releases/latest).
+1. Descarregue o ficheiro **`Alvara-1.0.4.2-Setup.exe`** na [página de releases](https://github.com/ProEdgeMaster/Alvara/releases/latest).
 2. Execute o ficheiro. O Setup:
    - Instala automaticamente o .NET 10.0.5 Windows Desktop Runtime se não estiver presente.
    - Oferece a opção de instalar o software **Autenticação.gov** (necessário para assinar com Cartão de Cidadão).
