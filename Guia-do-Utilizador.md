@@ -9,7 +9,7 @@ A janela principal divide-se em três áreas:
 | Área | Descrição |
 |---|---|
 | **Painel superior** | Barra de menus (Ficheiro, Certificado, Ações, Ferramentas, Ajuda) |
-| **Painel central** | Zona de largagem, estado da assinatura e controlos de assinatura |
+| **Painel central** | Zona de largada, estado da assinatura e controlos de assinatura |
 | **Barra de estado** | Mensagens de progresso e resultado das operações |
 
 ---
