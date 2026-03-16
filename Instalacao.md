@@ -51,22 +51,6 @@ winget install Microsoft.DotNet.DesktopRuntime.10 --architecture x64
 
 ---
 
-## Instalar / remover integração "Enviar Para"
-
-A integração com o menu **Enviar Para** do Explorador de Ficheiros é instalada automaticamente pelo Setup.exe e removida pela desinstalação.
-
-Para gerir manualmente:
-
-```powershell
-# Instalar
-.\tools\Install-SendTo.ps1
-
-# Remover
-.\tools\Uninstall-SendTo.ps1
-```
-
----
-
 ## Desinstalar
 
 Abra **Definições do Windows › Aplicações** (ou **Painel de Controlo › Programas**), selecione **Alvará** e clique em **Desinstalar**.
