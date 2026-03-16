@@ -89,7 +89,7 @@ O Alvará utiliza por predefinição a TSA da AMA, qualificada e listada na EU T
 
 ## Matriz de conformidade
 
-| Requisito | OPC in-place (DWFX padrao) | XAdES-B-B | XAdES-T | XAdES-LT |
+| Requisito | Assinatura nativa DWFX (padrão) | XAdES-B-B | XAdES-T | XAdES-LT |
 |---|:---:|:---:|:---:|:---:|
 | Assinatura electronica avancada (Art. 26 eIDAS) | Sim | Sim | Sim | Sim |
 | Digest SHA-256 | Sim | Sim | Sim | Sim |
@@ -114,7 +114,7 @@ O Alvará utiliza por predefinição a TSA da AMA, qualificada e listada na EU T
 
 ### Revisao interna / partilha com equipa
 
-- Modo padrao OPC in-place e suficiente.
+- Modo padrão e suficiente.
 - O ficheiro abre directamente no Autodesk Design Review.
 - Nao e necessario qualquer software adicional para visualizar.
 

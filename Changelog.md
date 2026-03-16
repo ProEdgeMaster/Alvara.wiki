@@ -1,40 +1,69 @@
 # Changelog
 
-Todas as alteracoes relevantes sao documentadas neste ficheiro, seguindo o formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [Semantic Versioning](https://semver.org/).
+Todas as alterações relevantes são documentadas neste ficheiro, seguindo o formato Keep a Changelog e Semantic Versioning.
 
 ---
 
-## [Nao publicado] — Alvara 1.0.4.0
+## [1.0.4.2] — 2026-03-16
+
+### Adicionado
+
+- **Assinatura PDF — visível ou invisível** — novo seletor acima do botão Assinar, visível apenas para ficheiros PDF: modo *Visível* (predefinição) abre o diálogo de posicionamento da assinatura no documento; modo *Invisível* aplica a assinatura criptográfica sem elemento gráfico, preservando o layout do PDF
+- **Indicador de progresso na conversão** — sobreposição animada apresentada enquanto ficheiros DOC, DOCX ou ODT são convertidos para PDF; o botão Assinar fica inativo durante a conversão
+- **Ícones de formatos na zona de largagem** — quando nenhum ficheiro está carregado, são apresentados ícones de DOCX, DOC, ODT, PDF, DWFX e IFC
+- **Acessibilidade WCAG 2.2 nível AA** — rótulos de leitores de ecrã em todos os botões e campos, regiões de estado anunciadas automaticamente, rácios de contraste corrigidos em toda a interface
+
+### Alterado
+
+- Legenda da zona de largagem simplificada para "Arrasta um Ficheiro…" nos 24 idiomas suportados
+- Manual do utilizador actualizado: nova secção de assinatura PDF, formatos DOC/DOCX/ODT documentados
+
+### Corrigido
+
+- Crash ao iniciar causado por animação incompatível com o Avalonia no indicador de conversão
+
+---
+
+## [1.0.4.1] — 2026-03-14
+
+### Adicionado
+
+- **DI container** — `ISettingsService`, `IAuditService`, `IAnalyticsService` extraídos como interfaces; serviços injetados nos ViewModels por construtor
+- **Registo de auditoria** (ISO 27001 A.8.15) — cada operação de assinatura gera um registo CSV com timestamp, certificado, ficheiro e resultado
+- **Integração SIEM** — saída configurável: NDJSON/CLEF, Syslog UDP/TCP (RFC 3164/5424), Windows Event Log
+- **Tab Depuração em Configurações** — nível de log, tamanho máximo do ficheiro, retenção em dias, botão para abrir o último log
+- **Resiliência HTTP** (Polly v8) — retry exponencial (3 tentativas) e timeout de 30 s em todos os pedidos OCSP e TSA
+
+### Corrigido
+
+- Falsos erros de rede na validação de certificados com CAs raiz sem endpoints OCSP/CRL
+- `RevocationStatusUnknown` tratado como aviso (não erro), alinhado com a prática PKI padrão
+- Servidor TSA já não consegue bloquear indefinidamente durante o streaming da resposta
+- `FormatException` em números de série OCSP com comprimento ímpar
+
+### Alterado
+
+- `settings.json` protegido com Windows DPAPI — nenhuma configuração sensível em texto claro no disco
+- Passwords PFX zeradas em memória (`Array.Clear`) após utilização
+- Logs enriquecidos com `SessionId`, `CorrelationId`, `MachineName` e `ThreadId`
+- Suporte a ficheiros `.ifc` no "Enviar Para"
+
+---
+
+## [1.0.4] — 2025-03-06
 
 ### Adicionado
 
 - **Assinatura IFC** — suporte completo para ficheiros `.ifc` com XAdES-LT + ASiC-S (ETSI EN 319 162-1)
-  - Contentor ASiC-S conforme com o tipo MIME `application/x-step` para IFC
-  - Carimbo do tempo RFC 3161 (XAdES-T) via TSA configuravel
-  - OCSP/CRL incorporados no contentor (XAdES-LT) para validacao a longo prazo (LTV)
-- **Assinatura DWFX com XAdES + ASiC-S** — nova opcao em Configuracoes › Seguranca
-  - Desactivada por omissao (preserva compatibilidade com Autodesk Design Review)
-  - Quando activa, processa DWFX com o mesmo pipeline do IFC (XAdES-LT + ASiC-S)
-- **Configuracao da TSA** — campo editavel em Configuracoes › Seguranca
-  - Pre-preenchido com a TSA da AMA (`http://ts.cartaodecidadao.pt/tsa/server`)
-  - Suporte para Multicert, DigitalSign e outras TSAs qualificadas EU
-- **Opcao LTV** — checkbox em Configuracoes › Seguranca, activa por omissao
-  - Controla a incorporacao de OCSP/CRL no contentor ASiC-S
-  - Eleva a assinatura para XAdES-LT quando activa; XAdES-T quando inactiva
-- **Manual do utilizador** — actualizacao completa
-  - Documentacao do fluxo IFC e dos dois modos DWFX
-  - Nivel de assinatura XAdES produzido (B-B, T ou LT) indicado em cada cenario
-  - Nova seccao "Quadro Legal" com DL 10/2024, Portaria 71-A/2024, Portaria 71-B/2024 e eIDAS
-  - Tabela de conformidade (7 linhas) para cada nivel de assinatura
+- **Assinatura DWFX com XAdES + ASiC-S** — nova opção em Configurações › Segurança
+- **Configuração da TSA** — campo editável com suporte para AMA, Multicert, DigitalSign e outras TSAs qualificadas EU
+- **Opção LTV** — incorporação de OCSP/CRL no contentor ASiC-S para validação a longo prazo
+- **Manual do Utilizador** — nova secção "Quadro Legal" com DL 10/2024, Portaria 71-A/2024, Portaria 71-B/2024 e eIDAS
 
 ### Alterado
 
-- **Desempenho** — eliminacao da dupla chamada `X509Chain.Build()` no pipeline XAdES
-  - A cadeia de certificacao e construida uma unica vez e reutilizada em `EmbedCertificateChain` e `EmbedLtDataAsync`
-  - Reducao do tempo de assinatura em cenarios com consulta OCSP/AIA
-- **MimeType ASiC-S** — substituido `Encoding.ASCII.GetBytes(string)` por literal `u8` (`ReadOnlySpan<byte>`)
-  - Zero alocacoes em heap para o campo `mimetype` do ZIP
-- Indicador de nivel de assinatura na barra de progresso (XAdES-LT / XAdES-T / XAdES-B-B conforme configuracao)
+- Desempenho na construção da cadeia de certificados XAdES
+- Indicador de nível de assinatura (XAdES-LT / XAdES-T / XAdES-B-B)
 
 ---
 
@@ -42,19 +71,11 @@ Todas as alteracoes relevantes sao documentadas neste ficheiro, seguindo o forma
 
 ### Adicionado
 
-- **Cartao de Cidadao** — integracao via middleware pteid (`pteidlib_dotnet8+.dll`)
-- **Menu Enviar Para** — clique direito no Explorador › Enviar Para › Assinar com Alvara
-- **Janela Sobre** — versao, licenca e informacao da aplicacao
-- **Manual do utilizador** integrado na aplicacao
-- **Configuracoes** — tema, pasta de saida, telemetria, confirmacao antes de assinar
-- **Telemetria anonima opt-in** via Aptabase (desactivada por omissao ate consentimento)
-- **Janela de consentimento** de telemetria no primeiro arranque
+- **Cartão de Cidadão** — integração via middleware pteid
+- **Menu Enviar Para** — clique direito no Explorador › Enviar Para › Assinar com Alvará
+- **Janela Sobre**, **Manual integrado**, **Configurações** (tema, pasta de saída, telemetria)
+- **Telemetria anónima opt-in** via Aptabase, com janela de consentimento no primeiro arranque
 - **Instalador Burn** (Setup.exe) com .NET 10 Desktop Runtime embutido
-- Opcao de instalar o software Autenticacao.gov a partir do Setup.exe
-
-### Alterado
-
-- Selector de certificado do Windows Store com filtro por data de validade
 
 ---
 
@@ -62,13 +83,7 @@ Todas as alteracoes relevantes sao documentadas neste ficheiro, seguindo o forma
 
 ### Adicionado
 
-- **Assinatura DWFX** com certificado PFX
-- **Assinatura DWFX** com Windows Certificate Store
-- Verificacao automatica de assinatura ao abrir o ficheiro (emblema verde/cinzento)
-- Janela de informacao da assinatura (sujeito, emissor, validade, numero de serie, integridade)
-- **Validar Assinatura** — verificacao OCSP/CRL em tempo real, resultado imediato
-- Entrada no menu de contexto do Windows: **Assinar com Alvara**
-- Drag & drop de ficheiros DWFX para a janela principal
-- Temas claro e escuro (segue as preferencias do sistema)
-- Instalador MSI para distribuicao empresarial (GPO / SCCM)
-- Licenca MIT com EULA incorporada no instalador
+- Assinatura DWFX com certificado PFX e Windows Certificate Store
+- Verificação automática de assinatura ao abrir (emblema verde)
+- Validação com OCSP/CRL em tempo real
+- Drag & drop, temas claro/escuro, instalador MSI, licença MIT

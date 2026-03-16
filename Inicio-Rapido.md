@@ -6,17 +6,21 @@ Assine o seu primeiro ficheiro em menos de 5 minutos.
 
 ## 1. Instale a aplicação
 
-Descarregue e execute o **`Alvara-1.0.4.0-Setup.exe`** da [página de releases](../../releases/latest). Consulte [Instalação](Instalacao) para mais detalhes.
+Descarregue e execute o **`Alvara-1.0.4.2-Setup.exe`** da [página de releases](../../releases/latest). Consulte [Instalação](Instalacao) para mais detalhes.
 
 ---
 
 ## 2. Abra um ficheiro
 
-Tem três formas de abrir um ficheiro DWFX ou IFC:
+Formatos aceites: **DWFX, IFC, PDF, DOCX, DOC, ODT**.
+
+Tem três formas de abrir um ficheiro:
 
 - **Arraste** o ficheiro para a janela da aplicação (arrastar e largar).
 - Menu **Ficheiro › Abrir** e selecione o ficheiro pretendido.
 - No Explorador de Ficheiros, clique com o botão direito no ficheiro e escolha **Enviar Para › Assinar com Alvará**.
+
+> Ficheiros DOCX, DOC e ODT são convertidos automaticamente para PDF antes de assinar. É apresentada uma animação durante a conversão.
 
 ---
 
@@ -34,9 +38,10 @@ No painel **Certificado**, escolha o método de assinatura:
 
 ## 4. Assine
 
-Clique no botão **Assinar**.
+Clique no botão **Assinar Documento**.
 
-- Para **DWFX**: a assinatura é incorporada diretamente no ficheiro (OPC in-place) — compatível com Autodesk Design Review. Se tiver a opção XAdES ativa nas Configurações, é gerado um contentor `.asics` em alternativa.
+- Para **PDF**: escolha primeiro o modo de assinatura — **Visível** (abre o diálogo de posicionamento) ou **Invisível** (assinatura criptográfica sem elemento gráfico).
+- Para **DWFX**: a assinatura é incorporada diretamente no ficheiro — compatível com Autodesk Design Review. Se tiver a opção XAdES ativa nas Configurações, é gerado um contentor `.asics`.
 - Para **IFC**: é sempre gerado um contentor `.asics` com XAdES-LT (carimbo do tempo + OCSP/CRL incorporados).
 
 O ficheiro assinado é guardado na **Pasta de Saída** definida nas Configurações, ou na mesma pasta do original se esta não estiver definida.

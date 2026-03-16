@@ -130,7 +130,7 @@ O ficheiro PFX exportado nao incluia a chave privada. Ao exportar, certifique-se
 
 ### "O ficheiro .asics nao abre no Autodesk Design Review"
 
-Este comportamento e esperado. O Autodesk Design Review abre ficheiros `.dwfx` nativos, nao contentores ASiC-S. Para revisao no Design Review, utilize o modo padrao OPC in-place (desactivando a opcao XAdES para DWFX nas Configuracoes).
+Este comportamento e esperado. O Autodesk Design Review abre ficheiros `.dwfx` nativos, nao contentores ASiC-S. Para revisao no Design Review, utilize o modo padrão (desactivando a opcao XAdES para DWFX nas Configuracoes).
 
 Para submissao legal, utilize o `.asics`; para revisao interna, utilize o `.dwfx` OPC.
 

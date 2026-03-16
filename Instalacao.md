@@ -5,16 +5,16 @@
 | Componente | Obrigatório | Notas |
 |---|---|---|
 | Windows 10 x64 ou superior | Sim | Windows 11 recomendado |
-| .NET 10 Windows Desktop Runtime | Sim | O Setup.exe instala automaticamente |
+| .NET 10.0.5 Windows Desktop Runtime | Sim | O Setup.exe instala automaticamente |
 | Software Autenticação.gov | Apenas para CC | [autenticacao.gov.pt/cc-aplicacao](https://www.autenticacao.gov.pt/cc-aplicacao) |
 
 ---
 
 ## Instalação para utilizadores finais (recomendada)
 
-1. Descarregue o ficheiro **`Alvara-1.0.4.0-Setup.exe`** na [página de releases](../../releases/latest).
+1. Descarregue o ficheiro **`Alvara-1.0.4.2-Setup.exe`** na [página de releases](../../releases/latest).
 2. Execute o ficheiro. O Setup:
-   - Instala automaticamente o .NET 10 Desktop Runtime se não estiver presente.
+   - Instala automaticamente o .NET 10.0.5 Windows Desktop Runtime se não estiver presente.
    - Oferece a opção de instalar o software **Autenticação.gov** (necessário para assinar com Cartão de Cidadão).
    - Cria atalho no Menu Iniciar e no Ambiente de Trabalho.
    - Regista a entrada **Enviar Para › Assinar com Alvará** no Explorador de Ficheiros.
@@ -29,7 +29,7 @@
 Para ambientes geridos, utilize o **MSI** diretamente:
 
 ```
-msiexec /i Alvara-1.0.4.0.msi /qn
+msiexec /i Alvara-1.0.4.2.msi /qn
 ```
 
 ### Parâmetros úteis
@@ -42,7 +42,7 @@ msiexec /i Alvara-1.0.4.0.msi /qn
 
 ### Pré-requisitos para MSI silencioso
 
-O MSI **não** instala o .NET Runtime automaticamente. Em ambientes geridos, assegure que o **.NET 10 Windows Desktop Runtime x64** está instalado antes de distribuir o MSI.
+O MSI **não** instala o .NET Runtime automaticamente. Em ambientes geridos, assegure que o **.NET 10.0.5 Windows Desktop Runtime x64** está instalado antes de distribuir o MSI.
 
 Download do Runtime:
 ```
@@ -80,7 +80,7 @@ A desinstalação remove a aplicação, os atalhos e a entrada "Enviar Para". As
 O executável principal e o instalador são assinados com Authenticode. Para verificar:
 
 ```powershell
-Get-AuthenticodeSignature "Alvara-1.0.4.0-Setup.exe" | Select-Object Status, SignerCertificate
+Get-AuthenticodeSignature "Alvara-1.0.4.2-Setup.exe" | Select-Object Status, SignerCertificate
 ```
 
 O campo `Status` deve apresentar `Valid`.

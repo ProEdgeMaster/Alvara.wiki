@@ -10,8 +10,8 @@ O Alvará implementa dois mecanismos de assinatura distintos:
 
 | Mecanismo | Ficheiros | Norma | Compatibilidade |
 |---|---|---|---|
-| **OPC in-place** | DWFX (predefinição) | ECMA-376, OPC | Autodesk Design Review, qualquer leitor OPC/XPS |
-| **XAdES + ASiC-S** | IFC (sempre), DWFX (opcional) | ETSI EN 319 132, ETSI EN 319 162 | Portais BIM eIDAS, validadores XAdES |
+| **Assinatura nativa** | DWFX (predefinição) | ECMA-376, Open Packaging Convention | Autodesk Design Review, qualquer leitor OPC/XPS |
+| **XAdES + ASiC-S** | IFC (sempre), DWFX (opcional), PDF | ETSI EN 319 132, ETSI EN 319 162, ETSI EN 319 122 | Portais BIM eIDAS, validadores XAdES/PAdES |
 
 ---
 
@@ -174,7 +174,7 @@ A TSA pode ser configurada em **Ferramentas › Configurações › Segurança �
 
 ---
 
-## OPC in-place (DWFX predefinição)
+## Assinatura nativa DWFX (predefinição)
 
 Quando a opção XAdES não está ativa para DWFX, o Alvará utiliza o mecanismo nativo do Open Packaging Convention:
 
@@ -194,4 +194,4 @@ Para validar externamente um ficheiro `.asics` produzido pelo Alvará:
 - **Autenticação.gov** — validador online português.
 - Portais BIM conformes com DL 10/2024 (ex.: Licenciamento Zero).
 
-O validador interno do Alvará (botão **Validar Assinatura**) verifica assinaturas OPC in-place em DWFX. Para validar ASiC-S/XAdES, utilize um dos validadores externos acima.
+O validador interno do Alvará (botão **Validar Assinatura**) verifica assinaturas nativas em DWFX. Para validar ASiC-S/XAdES, utilize um dos validadores externos acima.
