@@ -6,7 +6,7 @@ Assine o seu primeiro ficheiro em menos de 5 minutos.
 
 ## 1. Instale a aplicação
 
-Descarregue e execute o **`Alvara-1.0.4.2-Setup.exe`** da [página de releases](../../releases/latest). Consulte [Instalação](Instalacao) para mais detalhes.
+Descarregue e execute o **`Alvara-1.0.4.3-Setup.exe`** da [página de releases](../../releases/latest). Consulte [Instalação](Instalacao) para mais detalhes.
 
 ---
 

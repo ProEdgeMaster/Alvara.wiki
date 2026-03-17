@@ -4,6 +4,34 @@ Todas as alterações relevantes são documentadas neste ficheiro, seguindo o fo
 
 ---
 
+## [1.0.4.4] — 2026-03-17
+
+### Adicionado
+
+- **Separador Metadados em Configurações** — campos editáveis `Producer`, `Author` (predefinido), `Subject` (predefinido) e `Keywords` (predefinidos) para personalizar os metadados dos PDFs produzidos
+- **`Producer` por defeito `"Alvará"`** — conforme ISO 19005 §6.7.3 (campo obrigatório em PDF/A); versões anteriores não definiam o campo, causando alertas em validadores como veraPDF
+
+### Melhorado
+
+- **Interface Configurações** — separadores de secção com cabeçalhos e cards visuais; layout de duas colunas (label + controlo) nas preferências de selecção; espaçamento redesenhado
+- **Menu Ferramentas** — reestruturado com secções: *CONFIGURAÇÃO* (Configurações) e *DOCUMENTAÇÃO* (Manual do Utilizador); validadores externos movidos para o menu Certificado em secção *VALIDAÇÃO EXTERNA*
+- **Zona de largagem** — suporte ODT removido (Syncfusion DocIO não suporta importação ODT); formatos suportados actualizados: DOC / DOCX / PDF / DWFX / IFC
+- **Conversão de metadados** — `Title`, `Author`, `Subject` e `Keywords` do documento de origem são preservados na conversão PDF/A; campos em falta preenchidos pelos valores predefinidos das Configurações
+
+### Corrigido
+
+- **`InvalidDataException` ao verificar ficheiros IFC** — `Package.Open` (OPC) era chamado em ficheiros que não são DWFX; adicionada guarda de extensão `.dwfx` antes de tentar abrir o pacote
+
+---
+
+## [1.0.4.3] — 2026-03-17
+
+### Corrigido
+
+- **Conversão para PDF/A** — PDFs não conformes são agora convertidos correctamente para o nível PDF/A configurado (PDF/A-2b, PDF/A-3b, PDF/A-3u ou PDF/A-4); a versão anterior apenas actualizava a etiqueta de metadados XMP sem efectuar conversão estrutural (incorporação de fontes, perfis ICC, etc.)
+
+---
+
 ## [1.0.4.2] — 2026-03-16
 
 ### Adicionado

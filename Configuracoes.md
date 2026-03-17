@@ -1,6 +1,6 @@
 # Configurações
 
-A janela de configurações é acessível em **Ferramentas › Configurações**. As alterações só ficam persistidas após clicar em **Guardar** (o botão fica vermelho quando existem alterações por guardar, e azul após guardar).
+A janela de configurações é acessível em **Ferramentas › Configurações**. Contém cinco separadores: **Geral**, **Segurança**, **Metadados**, **Depuração** e **Privacidade**. As alterações só ficam persistidas após clicar em **Guardar** (o botão fica vermelho quando existem alterações por guardar, e azul após guardar).
 
 ---
 
@@ -93,6 +93,63 @@ Quando **inativo**: é produzida uma assinatura XAdES-T (com carimbo do tempo, m
 **Predefinição:** ativo
 
 > Requer que o Servidor TSA esteja configurado e acessível. Se a TSA não responder, a assinatura recua automaticamente para XAdES-B-B.
+
+---
+
+## Aba Metadados
+
+O separador **Metadados** permite personalizar os campos incorporados nos PDFs produzidos pela aplicação (conversão e assinatura).
+
+### Producer
+
+Identifica o software que produziu o PDF. Campo obrigatório em PDF/A (ISO 19005 §6.7.3).
+
+**Predefinição:** `Alvará`
+
+> Altere este campo apenas se necessitar de identificar um produtor diferente para efeitos de arquivo.
+
+### Campos predefinidos
+
+Estes valores são usados como **fallback** — apenas quando o documento de origem não contém o campo em questão. Se o documento já tiver `Author`, `Subject` ou `Keywords`, os valores originais são preservados.
+
+| Campo | Descrição |
+|---|---|
+| **Author** (Autor predefinido) | Nome do autor a usar quando o documento de origem não tem autor definido |
+| **Subject** (Assunto predefinido) | Assunto/descrição a usar quando o documento de origem não tem assunto definido |
+| **Keywords** (Palavras-chave predefinidas) | Palavras-chave separadas por vírgula |
+
+**Predefinição:** todos os campos vazios (sem fallback)
+
+---
+
+## Aba Depuração
+
+O separador **Depuração** expõe controlos de log e integração SIEM para administradores e utilizadores avançados.
+
+### REGISTOS
+
+| Campo | Descrição | Predefinição |
+|---|---|---|
+| **Nível de log** | Verbosidade: Debug / Info / Warn / Error | `Info` |
+| **Tamanho máx. (MB)** | Tamanho máximo de cada ficheiro de log antes de rodar | `2` MB |
+| **Retenção (dias)** | Número de dias de logs a conservar | `30` dias |
+| **Abrir último log** | Abre o ficheiro de log mais recente no editor predefinido | — |
+
+Os logs são guardados em `%LOCALAPPDATA%\DWFXSigner\logs\`.
+
+### INTEGRAÇÃO SIEM
+
+Permite reencaminhar eventos de auditoria para sistemas externos de monitorização de segurança.
+
+| Opção | Descrição |
+|---|---|
+| **Desativado** | Sem reencaminhamento externo (predefinição) |
+| **NDJSON / CLEF** | Saída em ficheiro NDJSON compatível com Filebeat / Splunk Universal Forwarder |
+| **Syslog UDP** | RFC 3164/5424 para servidor Syslog UDP |
+| **Syslog TCP** | RFC 3164/5424 para servidor Syslog TCP |
+| **Windows Event Log** | Registo no Event Log do Windows |
+
+Ao selecionar Syslog UDP/TCP, são apresentados campos adicionais para **endereço** e **porta** do servidor.
 
 ---
 

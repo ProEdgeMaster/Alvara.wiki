@@ -25,7 +25,7 @@
 - **Assinar DWFX** — assinatura nativa (compatível com Autodesk Design Review) ou XAdES-LT + ASiC-S (conformidade eIDAS plena)
 - **Assinar IFC** — contentor ASiC-S com XAdES-T/LT, SHA-256, carimbo do tempo RFC 3161
 - **Assinar PDF** — PAdES com assinatura visível (posicionamento livre por página) ou invisível
-- **Converter e assinar** — DOCX, DOC e ODT convertidos automaticamente para PDF antes de assinar
+- **Converter e assinar** — DOCX e DOC convertidos automaticamente para PDF antes de assinar
 - **Validar assinaturas** — verificação de revogação em tempo real (OCSP/CRL), cadeia de certificação, validade
 - **Certificados suportados** — Cartão de Cidadão, PFX/P12, Windows Certificate Store (incl. Autenticação.gov)
 - **Temas** — claro, escuro ou automático (segue as preferências do sistema)
@@ -35,7 +35,7 @@
 
 ## Versão atual
 
-**1.0.4.2** — consulte o [Changelog](Changelog) para o historial completo.
+**1.0.4.4** — consulte o [Changelog](Changelog) para o historial completo.
 
 ---
 

@@ -23,7 +23,7 @@ A aplicação aceita os seguintes formatos:
 | `.dwfx` | Assinatura nativa ou XAdES-LT + ASiC-S |
 | `.ifc` | Sempre XAdES-LT + ASiC-S |
 | `.pdf` | Assinatura PAdES (visível ou invisível) |
-| `.docx`, `.doc`, `.odt` | Convertido para PDF antes de assinar |
+| `.docx`, `.doc` | Convertido para PDF antes de assinar |
 
 Métodos de abertura:
 - **Arrastar e largar** o ficheiro sobre a zona central
@@ -31,7 +31,7 @@ Métodos de abertura:
 - **Enviar Para** no Explorador de Ficheiros (clique direito › Enviar Para › Assinar com Alvará)
 - Argumento de linha de comandos: `Alvara.exe "caminho\para\ficheiro.dwfx"`
 
-Ao abrir, a aplicação verifica automaticamente se o ficheiro já está assinado e apresenta o emblema correspondente. Para ficheiros DOCX, DOC ou ODT, é apresentada uma sobreposição animada durante a conversão para PDF.
+Ao abrir, a aplicação verifica automaticamente se o ficheiro já está assinado e apresenta o emblema correspondente. Para ficheiros DOCX ou DOC, é apresentada uma sobreposição animada durante a conversão para PDF.
 
 ---
 
@@ -101,7 +101,7 @@ Antes de assinar, escolha o modo no seletor que aparece acima do botão:
 
 O IFC segue sempre o fluxo XAdES + ASiC-S. O nível de assinatura obtido depende da configuração da TSA e do LTV.
 
-### Fluxo para DOCX / DOC / ODT
+### Fluxo para DOCX / DOC
 
 O documento é convertido automaticamente para PDF e segue o fluxo PDF descrito acima.
 
@@ -137,11 +137,25 @@ A validação consulta os servidores OCSP/CRL da autoridade certificadora e veri
 
 ---
 
+## Menu Certificado
+
+| Opção | Descrição |
+|---|---|
+| **Cartão de Cidadão** | Detetar certificado CC no leitor |
+| **Ficheiro PFX** | Selecionar ficheiro `.pfx` / `.p12` |
+| **Windows Store** | Listar certificados instalados no sistema |
+| **Validar Assinatura** | Verificar a assinatura do ficheiro aberto (OCSP/CRL) |
+| **Autenticacao.gov** *(validação externa)* | Abre o portal de validação da AMA |
+| **eIDAS Dashboard** *(validação externa)* | Abre o portal de validação eIDAS da Comissão Europeia |
+
+---
+
 ## Menu Ferramentas
 
 | Opção | Descrição |
 |---|---|
-| **Configurações** | Abre a janela de configurações da aplicação |
+| **Configurações** | Abre a janela de configurações (CONFIGURAÇÃO) |
+| **Manual do Utilizador** | Abre o manual integrado na aplicação (DOCUMENTAÇÃO) |
 
 ---
 
@@ -149,7 +163,6 @@ A validação consulta os servidores OCSP/CRL da autoridade certificadora e veri
 
 | Opção | Descrição |
 |---|---|
-| **Manual do Utilizador** | Abre o manual integrado na aplicação |
 | **Sobre** | Versão da aplicação e informações de licença |
 
 ---

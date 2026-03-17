@@ -12,7 +12,7 @@
 
 ## Instalação para utilizadores finais (recomendada)
 
-1. Descarregue o ficheiro **`Alvara-1.0.4.2-Setup.exe`** na [página de releases](https://github.com/ProEdgeMaster/Alvara/releases/latest).
+1. Descarregue o ficheiro **`Alvara-1.0.4.3-Setup.exe`** na [página de releases](https://github.com/ProEdgeMaster/Alvara/releases/latest).
 2. Execute o ficheiro. O Setup:
    - Instala automaticamente o .NET 10.0.5 Windows Desktop Runtime se não estiver presente.
    - Oferece a opção de instalar o software **Autenticação.gov** (necessário para assinar com Cartão de Cidadão).
@@ -29,7 +29,7 @@
 Para ambientes geridos, utilize o **MSI** diretamente:
 
 ```
-msiexec /i Alvara-1.0.4.2.msi /qn
+msiexec /i Alvara-1.0.4.3.msi /qn
 ```
 
 ### Parâmetros úteis
@@ -64,7 +64,7 @@ A desinstalação remove a aplicação, os atalhos e a entrada "Enviar Para". As
 O executável principal e o instalador são assinados com Authenticode. Para verificar:
 
 ```powershell
-Get-AuthenticodeSignature "Alvara-1.0.4.2-Setup.exe" | Select-Object Status, SignerCertificate
+Get-AuthenticodeSignature "Alvara-1.0.4.3-Setup.exe" | Select-Object Status, SignerCertificate
 ```
 
 O campo `Status` deve apresentar `Valid`.
