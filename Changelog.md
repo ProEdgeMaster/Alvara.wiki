@@ -20,7 +20,7 @@ Todas as alterações relevantes são documentadas neste ficheiro, seguindo o fo
 
 ### Corrigido
 
-- **`InvalidDataException` ao verificar ficheiros IFC** — `Package.Open` (OPC) era chamado em ficheiros que não são DWFX; adicionada guarda de extensão `.dwfx` antes de tentar abrir o pacote
+- **`InvalidDataException` ao verificar ficheiros IFC** — tentativa de abrir o pacote DWFX era feita em ficheiros de outras extensões; adicionada guarda de extensão `.dwfx` antes de tentar abrir o pacote
 
 ---
 

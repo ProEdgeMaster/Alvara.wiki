@@ -10,7 +10,7 @@ O Alvará implementa dois mecanismos de assinatura distintos:
 
 | Mecanismo | Ficheiros | Norma | Compatibilidade |
 |---|---|---|---|
-| **Assinatura nativa** | DWFX (predefinição) | ECMA-376, Open Packaging Convention | Autodesk Design Review, qualquer leitor OPC/XPS |
+| **Assinatura nativa** | DWFX (predefinição) | ECMA-376 | Autodesk Design Review |
 | **XAdES + ASiC-S** | IFC (sempre), DWFX (opcional), PDF | ETSI EN 319 132, ETSI EN 319 162, ETSI EN 319 122 | Portais BIM eIDAS, validadores XAdES/PAdES |
 
 ---

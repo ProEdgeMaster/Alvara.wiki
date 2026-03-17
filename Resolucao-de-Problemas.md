@@ -85,7 +85,7 @@ O ficheiro PFX exportado nao incluia a chave privada. Ao exportar, certifique-se
 
 ### "Ficheiro ja esta assinado — nao e possivel re-assinar"
 
-**Causa:** O DWFX ja contem uma assinatura OPC e o modo in-place nao permite multiplas assinaturas no mesmo ficheiro (por defeito).
+**Causa:** O DWFX ja contem uma assinatura digital e o modo in-place nao permite multiplas assinaturas no mesmo ficheiro (por defeito).
 
 **Solucao:**
 - Active a opcao **Criar copia assinada** (Configuracoes › Seguranca), para trabalhar sempre sobre uma copia.
@@ -132,7 +132,7 @@ O ficheiro PFX exportado nao incluia a chave privada. Ao exportar, certifique-se
 
 Este comportamento e esperado. O Autodesk Design Review abre ficheiros `.dwfx` nativos, nao contentores ASiC-S. Para revisao no Design Review, utilize o modo padrão (desactivando a opcao XAdES para DWFX nas Configuracoes).
 
-Para submissao legal, utilize o `.asics`; para revisao interna, utilize o `.dwfx` OPC.
+Para submissao legal, utilize o `.asics`; para revisao interna, utilize o `.dwfx` nativo.
 
 ---
 

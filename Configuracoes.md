@@ -51,13 +51,13 @@ Quando ativo, é criado um ficheiro de log com o registo de cada assinatura efet
 
 ### Criar cópia assinada do ficheiro original
 
-Quando ativo, o ficheiro original não é modificado — é criada uma cópia com sufixo `_assinado` (para DWFX OPC) ou extensão `.asics` (para XAdES). Quando inativo, o ficheiro original é substituído pela versão assinada.
+Quando ativo, o ficheiro original não é modificado — é criada uma cópia com sufixo `_assinado` (para DWFX nativo) ou extensão `.asics` (para XAdES). Quando inativo, o ficheiro original é substituído pela versão assinada.
 
 **Predefinição:** inativo (o ficheiro original é substituído)
 
 ### Assinar DWFX com XAdES + ASiC-S
 
-Quando **inativo** (predefinição): os ficheiros DWFX são assinados com o mecanismo OPC in-place nativo, compatível com Autodesk Design Review.
+Quando **inativo** (predefinição): os ficheiros DWFX são assinados com o mecanismo nativo in-place, compatível com Autodesk Design Review.
 
 Quando **ativo**: os ficheiros DWFX são assinados com XAdES-LT + ASiC-S, idêntico ao fluxo IFC. O ficheiro resultante tem a extensão `.asics`. Este modo é necessário para submissão em portais BIM que exijam conformidade com DL 10/2024 e eIDAS.
 
