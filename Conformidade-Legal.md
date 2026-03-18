@@ -130,8 +130,8 @@ O Alvará utiliza por predefinição a TSA da AMA, qualificada e listada na EU T
 | Documento | Referencia |
 |---|---|
 | DL 10/2024 | [DRE — Decreto-Lei 10/2024](https://dre.pt/dre/detalhe/decreto-lei/10-2024-880613) |
-| Portaria 71-A/2024 | [DRE — Portaria 71-A/2024](https://dre.pt/dre/detalhe/portaria/71-a-2024-880614) |
-| Portaria 71-B/2024 | [DRE — Portaria 71-B/2024](https://dre.pt/dre/detalhe/portaria/71-b-2024-880615) |
+| Portaria 71-A/2024 | [DRE — Portaria 71-A/2024](https://diariodarepublica.pt/dr/detalhe/portaria/71-a-2024-853867971) |
+| Portaria 71-B/2024 | [DRE — Portaria 71-B/2024](https://diariodarepublica.pt/dr/detalhe/portaria/71-b-2024-853867972) |
 | Regulamento eIDAS | [EUR-Lex — Reg. (UE) 910/2014](https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32014R0910) |
 | XAdES baseline | [ETSI EN 319 132-1](https://www.etsi.org/deliver/etsi_en/319100_319199/31913201/) |
 | ASiC-S | [ETSI EN 319 162-1](https://www.etsi.org/deliver/etsi_en/319100_319199/31916201/) |
