@@ -8,6 +8,7 @@
 
 **Utilização**
 - [Guia do Utilizador](Guia-do-Utilizador)
+- [Modo de Assinatura para DWFX](Modo-Assinatura-DWFX)
 - [Certificados Digitais](Certificados-Digitais)
 - [Configurações](Configuracoes)
 
