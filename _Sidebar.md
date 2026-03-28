@@ -14,7 +14,7 @@
 
 **Técnico**
 - [Assinatura XAdES / ASiC-S](Assinatura-XAdES-ASiC-S)
-- [Conformidade Legal](Conformidade-Legal)
+- [Conformidade Legal e Normativa](Conformidade-Legal)
 
 **Suporte**
 - [Resolução de Problemas](Resolucao-de-Problemas)

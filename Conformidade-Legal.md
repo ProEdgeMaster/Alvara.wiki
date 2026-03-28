@@ -1,72 +1,61 @@
-# Conformidade Legal
+# Conformidade Legal e Normativa
 
-Esta página descreve o enquadramento legal e normativo que fundamenta o Alvará, com particular ênfase no Decreto-Lei 10/2024 e nas Portarias complementares, bem como no Regulamento eIDAS da União Europeia.
+Esta página descreve o enquadramento legal e normativo que fundamenta o Alvará, com particular ênfase no Decreto-Lei 10/2024, nas Portarias complementares, no Regulamento eIDAS e nas normas harmonizadas ETSI EN 319 ao abrigo do Regulamento (UE) n.º 1025/2012.
 
 ---
 
 ## Enquadramento português
 
-### Decreto-Lei n.o 10/2024, de 9 de janeiro
+### Decreto-Lei n.º 10/2024, de 5 de janeiro
 
 O **DL 10/2024** estabelece o **regime jurídico da desmaterialização dos procedimentos de controlo prévio de operações urbanísticas**, tornando obrigatória a utilização de ficheiros digitais assinados para a instrução de processos de licenciamento.
 
 **Artigos relevantes:**
 
-| Artigo | Conteudo |
+| Artigo | Conteúdo |
 |---|---|
-| Art. 6.o | Obrigatoriedade de instrução em formato digital |
-| Art. 7.o | Requisitos de assinatura eletrónica dos projetos |
-| Art. 8.o | Responsabilidade do autor do projeto e coordenador |
-| Art. 10.o | Formatos admitidos para entrega digital |
+| Art. 6.º | Obrigatoriedade de instrução em formato digital |
+| Art. 7.º | Requisitos de assinatura eletrónica dos projetos |
+| Art. 8.º | Responsabilidade do autor do projeto e coordenador |
+| Art. 10.º | Formatos admitidos para entrega digital |
 
 **Implicações para o Alvará:**
 - Os ficheiros DWFX e IFC submetidos em portais de licenciamento devem conter assinatura eletrónica válida.
-- Para submissao em portais que exijam conformidade plena com o DL 10/2024, recomenda-se activar a opcao **XAdES + ASiC-S** para ficheiros DWFX.
+- Para submissão em portais que exijam conformidade plena com o DL 10/2024, recomenda-se ativar a opção **XAdES + ASiC-S** para ficheiros DWFX.
 - Os ficheiros IFC são sempre assinados com XAdES-LT, conforme exigido.
 
 ---
 
-### Portaria n.o 71-A/2024, de 27 de fevereiro
+### Portaria n.º 71-A/2024, de 27 de fevereiro
 
 A **Portaria 71-A/2024** define os **requisitos técnicos para a assinatura eletrónica de projetos de arquitetura e especialidades** no âmbito do DL 10/2024.
 
 **Requisitos técnicos estabelecidos:**
 
-| Requisito | Especificacao |
+| Requisito | Especificação |
 |---|---|
 | Algoritmo de digest | SHA-256 ou superior |
-| Formato de assinatura | XAdES (XML Advanced Electronic Signatures) |
+| Formato de assinatura | XAdES (ETSI EN 319 132), PAdES (ETSI EN 319 142), CAdES (ETSI EN 319 122), JAdES |
 | Contentor | ASiC-S (ETSI EN 319 162-1) |
-| Nivel minimo | XAdES-T (com carimbo do tempo qualificado) |
+| Nível mínimo | BASELINE-T (com carimbo do tempo qualificado) |
 | TSA | Qualificada, listada na EU Trust Service List |
-| Nivel recomendado | XAdES-LT (com OCSP/CRL incorporados) |
+| Nível recomendado | XAdES-LT / BASELINE-LT (com OCSP/CRL incorporados) |
+
+Os formatos exigidos pela Portaria 71-A/2024 são normas harmonizadas ao abrigo do Reg. (UE) n.º 1025/2012, pelo que a sua adoção confere **presunção de conformidade com o eIDAS**.
 
 O Alvará implementa todos estes requisitos na sua pipeline de assinatura XAdES + ASiC-S.
 
 ---
 
-### Portaria n.o 71-B/2024, de 27 de fevereiro
-
-A **Portaria 71-B/2024** estabelece os **formatos de ficheiro admitidos** para os projetos de construção submetidos digitalmente:
-
-| Disciplina | Formato obrigatório | Formato alternativo |
-|---|---|---|
-| Arquitetura | IFC (openBIM) | DWFX |
-| Estruturas | IFC | DWFX |
-| Especialidades MEP | IFC | DWFX |
-| Documentos escritos | PDF/A | — |
-
-**Nota:** A Portaria 71-B/2024 estabelece o IFC como formato de referência. O DWFX é admitido em portais compatíveis. Quando submetido DWFX em portais que exijam conformidade plena eIDAS, deve ser utilizado o modo XAdES + ASiC-S do Alvará.
-
 ---
 
-## Regulamento eIDAS (UE) 910/2014
+## Regulamento eIDAS — (UE) 910/2014
 
 O **Regulamento eIDAS** (Electronic Identification and Authentication and Trust Services) estabelece o quadro legal europeu para as assinaturas eletrónicas.
 
 ### Níveis de assinatura
 
-| Nivel | Artigo eIDAS | Requisitos |
+| Nível | Artigo eIDAS | Requisitos |
 |---|---|---|
 | Assinatura Eletrónica Simples (SES) | Art. 3(10) | Dados eletrónicos associados a signatário |
 | Assinatura Eletrónica Avançada (AES) | Art. 26 | Ligada ao signatário, dados sob controlo exclusivo, deteta alterações, identifica signatário |
@@ -87,54 +76,103 @@ O Alvará utiliza por predefinição a TSA da AMA, qualificada e listada na EU T
 
 ---
 
-## Matriz de conformidade
+## Regulamento (UE) n.º 1025/2012 — Normalização europeia
 
-| Requisito | Assinatura nativa DWFX (padrão) | XAdES-B-B | XAdES-T | XAdES-LT |
-|---|:---:|:---:|:---:|:---:|
-| Assinatura electronica avancada (Art. 26 eIDAS) | Sim | Sim | Sim | Sim |
-| Digest SHA-256 | Sim | Sim | Sim | Sim |
-| Formato XAdES | Nao | Sim | Sim | Sim |
-| Contentor ASiC-S | Nao | Sim | Sim | Sim |
-| Carimbo do tempo qualificado (Art. 42 eIDAS) | Nao | Nao | Sim | Sim |
-| Prova de nao-revogacao incorporada (LTV) | Nao | Nao | Nao | Sim |
-| Portaria 71-A/2024 (nivel minimo) | Nao | Nao | Sim | Sim |
-| Portaria 71-A/2024 (nivel recomendado) | Nao | Nao | Nao | Sim |
-| Compatibilidade Autodesk Design Review | Sim | Nao | Nao | Nao |
+O **Reg. (UE) n.º 1025/2012** estabelece o **quadro europeu de normalização** e define o mecanismo pelo qual a Comissão Europeia emite mandatos de normalização ao ETSI, CEN e CENELEC.
+
+### Relevância para assinaturas digitais
+
+Ao abrigo deste regulamento, o ETSI publicou a **série EN 319** de normas harmonizadas para assinaturas eletrónicas avançadas (AdES). Estas normas:
+
+- São **obrigatoriamente aceites** por todos os Estados-Membros.
+- Conferem **presunção de conformidade** com os requisitos do eIDAS.
+- São referenciadas explicitamente pela **Portaria 71-A/2024** como os formatos exigidos.
+
+### Normas ETSI EN 319 aplicáveis
+
+| Norma | Formato | Aplicação no Alvará |
+|---|---|---|
+| ETSI EN 319 102-1 | Validação AdES | Motor de validação EU DSS (relatórios de conformidade) |
+| ETSI EN 319 122-1 | CAdES | Assinaturas em formato CAdES (PDF PAdES subjacente) |
+| ETSI EN 319 132-1 | XAdES baseline | Assinatura DWFX/IFC em modo XAdES + ASiC-S |
+| ETSI EN 319 142-1 | PAdES baseline | Assinatura PDF (visível/invisível) |
+| ETSI EN 319 162-1 | ASiC-S | Contentor de assinatura (.asics) para DWFX/IFC |
+
+### Assinatura nativa DWFX e Reg. 1025/2012
+
+A assinatura nativa DWFX (incorporada no ficheiro .dwfx) **não está abrangida por nenhuma norma ETSI EN 319** e, por conseguinte, não goza da presunção de conformidade com o eIDAS conferida pelo Reg. 1025/2012. Para efeitos de conformidade regulatória plena, recomenda-se o modo **XAdES + ASiC-S**.
 
 ---
 
-## Recomendacoes por caso de uso
+## Matriz de conformidade
 
-### Submissao em portal de licenciamento (Licenciamento Zero, etc.)
+| Requisito | Assinatura nativa DWFX | XAdES-B-B | XAdES-T | XAdES-LT |
+|---|:---:|:---:|:---:|:---:|
+| Assinatura eletrónica avançada (Art. 26 eIDAS) | Sim | Sim | Sim | Sim |
+| Digest SHA-256 | Sim | Sim | Sim | Sim |
+| Formato XAdES (ETSI EN 319 132) | Não | Sim | Sim | Sim |
+| Contentor ASiC-S (ETSI EN 319 162) | Não | Sim | Sim | Sim |
+| Norma harmonizada Reg. 1025/2012 | Não | Sim | Sim | Sim |
+| Carimbo do tempo qualificado (Art. 42 eIDAS) | Não | Não | Sim | Sim |
+| Prova de não revogação incorporada (LTV) | Não | Não | Não | Sim |
+| Portaria 71-A/2024 (nível mínimo) | Não | Não | Sim | Sim |
+| Portaria 71-A/2024 (nível recomendado) | Não | Não | Não | Sim |
+| Compatibilidade Autodesk Design Review | Sim | Não | Não | Não |
 
-- Actitar **XAdES + ASiC-S** para DWFX (Ferramentas › Configuracoes › Seguranca).
-- Manter **TSA configurada** (padrao: AMA).
-- Manter **LTV activo** (padrao).
-- Resultado: ficheiro `.asics` com XAdES-LT, conforme DL 10/2024 e Portaria 71-A/2024.
+---
 
-### Revisao interna / partilha com equipa
+## Relatórios de Conformidade
 
-- Modo padrão e suficiente.
-- O ficheiro abre directamente no Autodesk Design Review.
-- Nao e necessario qualquer software adicional para visualizar.
+O Alvará gera **Relatórios de Conformidade** em HTML auto-contido para cada ficheiro validado. Os relatórios incluem:
+
+- Identificação do documento com **SHA-256** (impressão digital criptográfica)
+- Resultado da validação (EU DSS ou validação nativa DWFX)
+- Nível eIDAS da assinatura e classificação Portaria 71-A/2024
+- Dados do certificado e estado de revogação OCSP em tempo real
+- Conformidade PDF/A (ISO 19005)
+- Enquadramento legal completo: eIDAS, DL 10/2024, Portaria 71-A/2024, **Reg. (UE) 1025/2012 / ETSI EN 319**
+- Conclusões estruturadas com verificações ponto a ponto
+
+Para **validação em lote**, o separador *Validar Lote* processa múltiplos ficheiros e gera um **relatório consolidado** com tabela-resumo e secções expansíveis por documento.
+
+---
+
+## Recomendações por caso de uso
+
+### Submissão em portal de licenciamento (Licenciamento Zero, etc.)
+
+- Ativar **XAdES + ASiC-S** para DWFX (Ferramentas › Configurações › Segurança).
+- Manter **TSA configurada** (padrão: AMA).
+- Manter **LTV ativo** (padrão).
+- Resultado: ficheiro `.asics` com XAdES-LT, conforme DL 10/2024, Portaria 71-A/2024 e ETSI EN 319 132/162.
+
+### Revisão interna / partilha com equipa
+
+- Modo padrão é suficiente.
+- O ficheiro abre diretamente no Autodesk Design Review.
+- Não é necessário qualquer software adicional para visualizar.
 
 ### Arquivo a longo prazo (> 5 anos)
 
-- XAdES-LT com LTV activo e obrigatorio para garantir validacao futura sem acesso a internet.
-- Considerar renovacao periodica da assinatura (re-signing com carimbo do tempo mais recente) para manter a validade ao longo do tempo.
+- XAdES-LT com LTV ativo é obrigatório para garantir validação futura sem acesso à internet.
+- PDF deve cumprir PDF/A-2 ou PDF/A-3 (ISO 19005-2 / ISO 19005-3).
+- Considerar renovação periódica da assinatura (re-signing com carimbo do tempo mais recente) para manter a validade ao longo do tempo.
 
 ---
 
-## Referencias normativas
+## Referências normativas
 
-| Documento | Referencia |
+| Documento | Referência |
 |---|---|
-| DL 10/2024 | [DRE — Decreto-Lei 10/2024](https://dre.pt/dre/detalhe/decreto-lei/10-2024-880613) |
+| DL 10/2024 | [DRE — Decreto-Lei 10/2024](https://diariodarepublica.pt/dr/detalhe/decreto-lei/10-2024-867048188) |
 | Portaria 71-A/2024 | [DRE — Portaria 71-A/2024](https://diariodarepublica.pt/dr/detalhe/portaria/71-a-2024-853867971) |
-| Portaria 71-B/2024 | [DRE — Portaria 71-B/2024](https://diariodarepublica.pt/dr/detalhe/portaria/71-b-2024-853867972) |
 | Regulamento eIDAS | [EUR-Lex — Reg. (UE) 910/2014](https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32014R0910) |
+| Reg. Normalização | [EUR-Lex — Reg. (UE) 1025/2012](https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32012R1025) |
 | XAdES baseline | [ETSI EN 319 132-1](https://www.etsi.org/deliver/etsi_en/319100_319199/31913201/) |
+| PAdES baseline | [ETSI EN 319 142-1](https://www.etsi.org/deliver/etsi_en/319100_319199/31914201/) |
+| CAdES baseline | [ETSI EN 319 122-1](https://www.etsi.org/deliver/etsi_en/319100_319199/31912201/) |
 | ASiC-S | [ETSI EN 319 162-1](https://www.etsi.org/deliver/etsi_en/319100_319199/31916201/) |
+| Validação AdES | [ETSI EN 319 102-1](https://www.etsi.org/deliver/etsi_en/319100_319199/31910201/) |
 | RFC 3161 (TSA) | [IETF RFC 3161](https://tools.ietf.org/html/rfc3161) |
 | EU Trust Service List | [ec.europa.eu/tools/lotl](https://eidas.ec.europa.eu/efts/browser/screen/tLBrowser) |
 
@@ -147,4 +185,4 @@ O Alvará é uma ferramenta técnica que implementa os mecanismos criptográfico
 - Cumprir os requisitos específicos de cada portal de submissão.
 - Garantir que o conteúdo dos ficheiros assinados é correto e definitivo antes da assinatura.
 
-A Anthropic e os autores do Alvará não assumem qualquer responsabilidade pela validade jurídica das assinaturas produzidas.
+Os autores do Alvará não assumem qualquer responsabilidade pela validade jurídica das assinaturas produzidas.

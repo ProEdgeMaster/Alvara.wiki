@@ -4,7 +4,7 @@ A janela de configurações é acessível em **Ferramentas › Configurações**
 
 ---
 
-## Aba Geral
+## Separador Geral
 
 ### Nome da Organização
 
@@ -35,9 +35,9 @@ Controla o tema visual da aplicação:
 
 ---
 
-## Aba Segurança
+## Separador Segurança
 
-### Exigir confirmacao antes de assinar
+### Exigir confirmação antes de assinar
 
 Quando ativo, é apresentada uma janela de confirmação com os detalhes do certificado antes de cada assinatura. Permite verificar o certificado selecionado antes de prosseguir.
 
@@ -83,10 +83,10 @@ Para conformidade com eIDAS (Art. 42.º), deve ser utilizada uma TSA qualificada
 
 Quando **ativo** (predefinição): as respostas OCSP e listas CRL da autoridade certificadora são incorporadas no contentor ASiC-S no momento da assinatura. Isto eleva a assinatura ao nível **XAdES-LT**.
 
-Beneficios do LTV activo:
+Benefícios do LTV ativo:
 - A assinatura pode ser validada **sem acesso à internet**, anos após a assinatura.
 - A prova de não revogação está incorporada no próprio ficheiro.
-- Conformidade com Portaria 71-A/2024 (nivel recomendado).
+- Conformidade com Portaria 71-A/2024 (nível recomendado).
 
 Quando **inativo**: é produzida uma assinatura XAdES-T (com carimbo do tempo, mas sem OCSP/CRL). A validação futura requer acesso aos servidores da autoridade certificadora.
 
@@ -96,7 +96,7 @@ Quando **inativo**: é produzida uma assinatura XAdES-T (com carimbo do tempo, m
 
 ---
 
-## Aba Metadados
+## Separador Metadados
 
 O separador **Metadados** permite personalizar os campos incorporados nos PDFs produzidos pela aplicação (conversão e assinatura).
 
@@ -122,7 +122,7 @@ Estes valores são usados como **fallback** — apenas quando o documento de ori
 
 ---
 
-## Aba Depuração
+## Separador Depuração
 
 O separador **Depuração** expõe controlos de log e integração SIEM para administradores e utilizadores avançados.
 
@@ -153,15 +153,15 @@ Ao selecionar Syslog UDP/TCP, são apresentados campos adicionais para **endere�
 
 ---
 
-## Aba Privacidade
+## Separador Privacidade
 
 ### Permitir envio de dados anónimos de utilização (analytics)
 
 Quando ativo, são enviados para a plataforma **Aptabase** (sediada na UE) dados anónimos e agregados sobre a utilização da aplicação:
 
 **O que é enviado:**
-- Numero de arranques da aplicacao
-- Numero de assinaturas realizadas
+- Número de arranques da aplicação
+- Número de assinaturas realizadas
 - Tipo de certificado utilizado (CC, PFX ou Store)
 
 **O que NÃO é enviado:**

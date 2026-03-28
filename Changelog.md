@@ -4,6 +4,29 @@ Todas as alterações relevantes são documentadas neste ficheiro, seguindo o fo
 
 ---
 
+## [1.0.5.0] — 2026-03-23
+
+### Adicionado
+
+- **Validação de assinaturas PDF e ASiC-S via EU DSS** — novo separador *Validar* com zona de largagem unificada; envia o ficheiro para o servidor EU DSS configurado e apresenta o resultado completo: indicação global (TOTAL_PASSED / INDETERMINATE / TOTAL_FAILED), formato XAdES/PAdES, qualificação eIDAS (QESig, AdESig-QC, …), carimbo de tempo, LTV, OCSP/CRL embutido
+- **Detalhes OCSP embutido** — extraídos do DiagnosticData DSS: servidor OCSP (CN), data de produção e validade da resposta
+- **LTV a três camadas** — resultado autoritativo do `ValidationProcessArchivalData` / `ValidationProcessLongTermData` do DetailedReport DSS; fallback à presença de token OCSP no DiagnosticData; fallback ao nível do formato da assinatura
+- **Verificação OCSP em tempo real** — após validação DSS, consulta automática ao servidor OCSP da CA em background; badge compacto verde/vermelho/laranja no canto superior direito do cartão de resultado; tratamento explícito de falhas de rede
+- **Conformidade PDF/A** — perfil detectado localmente via Syncfusion (`PdfLoadedDocument.Conformance`) assim que o ficheiro é carregado, independente do DSS; validade e mensagens de erro/aviso provenientes do DSS após validação; linha de resumo PDF/A visível directamente no painel de detalhes do resultado
+- **Separador Lote responsivo** — cabeçalhos e área de estado durante execução convertidos de `Grid` fixo para `WrapPanel`; botões quebram para linha seguinte quando a janela é reduzida
+
+### Melhorado
+
+- **Badge OCSP** — estado de conformidade PDF/A com três valores explícitos (`PdfAIsConforme`, `PdfAValidIsFalse`, `PdfAConformanceUnknown`) para evitar ambiguidade no binding `bool?` → `IsVisible` do Avalonia
+- **ValidationMessages DSS** — extracção separada de `Error`, `Warning` e `Info` do bloco `ValidationMessages` de `PDFAInfo`; campos `PdfAErrors`, `PdfAWarnings` e `PdfAInfos` independentes em `DssValidationResult`
+
+### Corrigido
+
+- **Badge "Conforme" visível indevidamente** — `IsVisible` ligado a `bool?` retorna `true` quando o valor é `null` no Avalonia; substituído por propriedade `bool` explícita `PdfAIsConforme`
+- **Badge "Desconhecido" redundante** — removido; a ausência de badge de conformidade é suficiente quando o DSS não devolve o campo `valid`
+
+---
+
 ## [1.0.4.4] — 2026-03-17
 
 ### Adicionado
@@ -86,7 +109,7 @@ Todas as alterações relevantes são documentadas neste ficheiro, seguindo o fo
 - **Assinatura DWFX com XAdES + ASiC-S** — nova opção em Configurações › Segurança
 - **Configuração da TSA** — campo editável com suporte para AMA, Multicert, DigitalSign e outras TSAs qualificadas EU
 - **Opção LTV** — incorporação de OCSP/CRL no contentor ASiC-S para validação a longo prazo
-- **Manual do Utilizador** — nova secção "Quadro Legal" com DL 10/2024, Portaria 71-A/2024, Portaria 71-B/2024 e eIDAS
+- **Manual do Utilizador** — nova secção "Quadro Legal" com DL 10/2024, Portaria 71-A/2024 e eIDAS
 
 ### Alterado
 

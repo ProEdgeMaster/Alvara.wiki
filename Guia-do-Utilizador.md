@@ -111,29 +111,47 @@ Se a opção **Exigir confirmação antes de assinar** estiver ativa (predefini�
 
 ---
 
-## Validar assinatura
+## Validar assinatura (ficheiro individual)
 
-A validação consulta os servidores OCSP/CRL da autoridade certificadora e verifica:
-- Integridade do ficheiro (hash SHA-256)
-- Validade temporal do certificado
-- Estado de revogação em tempo real
+O separador **Validar** suporta ficheiros ASiC-S (.asics), PDF e DWFX.
+
+- **ASiC-S / PDF** — validação via servidor EU DSS: nível eIDAS, LTV, carimbo do tempo, conformidade PDF/A
+- **DWFX** — validação da assinatura nativa: integridade do pacote, cadeia X.509, OCSP em tempo real
 
 **Como validar:**
-1. Abra um ficheiro assinado.
-2. Clique em **Validar Assinatura** (visível quando o ficheiro está assinado), ou aceda a **Ações › Validar Assinatura**.
-3. Aguarde a resposta dos servidores OCSP/CRL (limite: 15 segundos).
+1. No menu lateral, selecione **Validar Assinatura**.
+2. Arraste o ficheiro ou clique em **Abrir…**.
+3. Clique em **Validar Assinatura** e aguarde.
 
-**Resultados possíveis:**
+**Indicações de resultado:**
 
-| Resultado | Significado |
+| Indicação | Significado |
 |---|---|
-| **Válido** | Certificado válido, não revogado, cadeia reconhecida |
-| **Revogado** | O certificado foi revogado pela autoridade emissora |
-| **Expirado** | O certificado ultrapassou a data de validade |
-| **Cadeia não reconhecida** | Não foi possível verificar a cadeia de certificação |
-| **Erro de rede** | Não foi possível contactar os servidores OCSP/CRL |
+| **TOTAL_PASSED** (verde) | Assinatura criptograficamente válida; certificado em vigor |
+| **INDETERMINATE** (laranja) | Resultado inconclusivo — verifique os avisos |
+| **TOTAL_FAILED** (vermelho) | Assinatura inválida ou certificado revogado |
+| **DWFX VÁLIDA** (verde) | Pacote íntegro, cadeia X.509 válida |
+| **DWFX INVÁLIDA** (vermelho) | Pacote alterado ou cadeia inválida |
 
-> A validação requer ligação à internet. Em redes corporativas, verifique se os endereços OCSP/CRL do certificado estão acessíveis.
+Após a validação, clique em **Relatório de Conformidade** para gerar um HTML com SHA-256, nível eIDAS, OCSP, PDF/A e enquadramento legal (DL 10/2024, Portaria 71-A/2024, Reg. (UE) 1025/2012 / ETSI EN 319).
+
+> A validação requer ligação à internet para OCSP/CRL. Em redes corporativas, verifique se estes endereços estão acessíveis.
+
+---
+
+## Validar em lote
+
+O separador **Validar Lote** permite processar múltiplos ficheiros num único ciclo.
+
+1. No menu lateral, selecione **Validar Lote**.
+2. Arraste os ficheiros (.pdf, .dwfx, .asics) ou clique em **Adicionar Ficheiros…**.
+3. Clique em **Validar Todos** e acompanhe o progresso por ficheiro.
+4. Clique em **Relatório** junto a qualquer ficheiro para abrir o relatório individual.
+5. Quando todos os ficheiros estiverem processados, clique em **Relatório Geral** para gerar um HTML consolidado com:
+   - Tabela-resumo (ficheiro, tipo, estado, signatário, data, SHA-256)
+   - Secção expansível por documento com relatório completo
+
+> O relatório consolidado pode ser arquivado como comprovativo de conformidade para todo um lote de submissões.
 
 ---
 
@@ -147,6 +165,19 @@ A validação consulta os servidores OCSP/CRL da autoridade certificadora e veri
 | **Validar Assinatura** | Verificar a assinatura do ficheiro aberto (OCSP/CRL) |
 | **Autenticacao.gov** *(validação externa)* | Abre o portal de validação da AMA |
 | **eIDAS Dashboard** *(validação externa)* | Abre o portal de validação eIDAS da Comissão Europeia |
+
+---
+
+## Menu lateral — Links Úteis
+
+O separador **Links** no menu lateral contém ligações agrupadas por categoria:
+
+| Categoria | Recursos |
+|---|---|
+| **Validação** | Portal Autenticação.gov, EU DSS Webapp, EU Trust Service List |
+| **Cartão de Cidadão** | Portal autenticacao.gov.pt, download do middleware |
+| **Legislação** | DL 10/2024, Portaria 71-A/2024, Reg. eIDAS 910/2014, **Reg. 1025/2012** (normas harmonizadas ETSI EN 319) |
+| **TSA / CA** | Multicert, DigitalSign |
 
 ---
 

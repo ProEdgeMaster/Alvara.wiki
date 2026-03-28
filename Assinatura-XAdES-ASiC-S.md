@@ -176,9 +176,9 @@ A TSA pode ser configurada em **Ferramentas › Configurações › Segurança �
 
 ## Assinatura nativa DWFX (predefinição)
 
-Quando a opção XAdES não está ativa para DWFX, o Alvará utiliza o mecanismo nativo do Open Packaging Convention:
+Quando a opção XAdES não está ativa para DWFX, o Alvará utiliza o mecanismo de assinatura digital nativo do formato DWFX:
 
-- A assinatura é incorporada directamente nas **Relationships** e **Parts** do ZIP do DWFX.
+- A assinatura é incorporada diretamente nas **Relationships** e **Parts** do pacote DWFX.
 - Utiliza `System.IO.Packaging.PackageDigitalSignatureManager` do .NET.
 - O algoritmo de digest é SHA-256; o algoritmo de assinatura é RSA-SHA256.
 - O ficheiro resultante é idêntico ao original em formato e abre normalmente no Autodesk Design Review.

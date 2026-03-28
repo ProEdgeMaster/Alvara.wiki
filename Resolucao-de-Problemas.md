@@ -18,9 +18,9 @@ winget install Microsoft.DotNet.DesktopRuntime.10 --architecture x64
 
 ### "Windows protegeu o seu PC" (SmartScreen)
 
-**Causa:** O instalador nao e suficientemente conhecido pelo SmartScreen da Microsoft.
+**Causa:** O instalador não é suficientemente reconhecido pelo SmartScreen da Microsoft.
 
-**Solucao:** Clique em **Mais informacoes** e depois em **Executar mesmo assim**. O executavel e assinado com Authenticode — pode verificar com:
+**Solução:** Clique em **Mais informações** e depois em **Executar mesmo assim**. O executável está assinado com Authenticode — pode verificar com:
 
 ```powershell
 Get-AuthenticodeSignature "Alvara-1.0.4.0-Setup.exe"
@@ -28,16 +28,16 @@ Get-AuthenticodeSignature "Alvara-1.0.4.0-Setup.exe"
 
 ---
 
-## Problemas com o Cartao de Cidadao
+## Problemas com o Cartão de Cidadão
 
-### "Cartao de Cidadao nao detectado"
+### "Cartão de Cidadão não detetado"
 
-**Verificacoes:**
-1. Confirme que o cartao esta inserido no leitor e o leitor esta ligado ao computador.
-2. Abra a aplicacao **Autenticacao.gov** — o cartao deve aparecer na janela principal.
-3. Se o cartao nao aparecer, reinstale o software Autenticacao.gov.
+**Verificações:**
+1. Confirme que o cartão está inserido no leitor e o leitor está ligado ao computador.
+2. Abra a aplicação **Autenticação.gov** — o cartão deve aparecer na janela principal.
+3. Se o cartão não aparecer, reinstale o software Autenticação.gov.
 4. Experimente outro cabo USB ou porta USB diferente.
-5. Reinicie o servico PC/SC:
+5. Reinicie o serviço PC/SC:
 
 ```powershell
 Restart-Service SCardSvr
@@ -45,33 +45,33 @@ Restart-Service SCardSvr
 
 ### "PIN bloqueado"
 
-**Causa:** O PIN de assinatura foi introduzido incorrectamente mais de 3 vezes.
+**Causa:** O PIN de assinatura foi introduzido incorretamente mais de 3 vezes.
 
-**Solucao:** Desbloqueie o cartao com o PUK na aplicacao Autenticacao.gov, ou dirija-se a um balcao do IRN (Instituto dos Registos e do Notariado).
+**Solução:** Desbloqueie o cartão com o PUK na aplicação Autenticação.gov, ou dirija-se a um balcão do IRN (Instituto dos Registos e do Notariado).
 
 ### "Certificado do CC expirado"
 
-**Causa:** O Cartao de Cidadao ultrapassou o prazo de validade ou o certificado expirou antes do cartao.
+**Causa:** O Cartão de Cidadão ultrapassou o prazo de validade ou o certificado expirou antes do cartão.
 
-**Solucao:** Renove o Cartao de Cidadao num balcao do IRN. A renovacao emite um novo par de chaves e certificado.
+**Solução:** Renove o Cartão de Cidadão num balcão do IRN. A renovação emite um novo par de chaves e certificado.
 
 ---
 
 ## Problemas com PFX
 
-### "Palavra-passe incorrecta"
+### "Palavra-passe incorreta"
 
-Verifique a palavra-passe do ficheiro PFX. Tenha em atencao:
-- A palavra-passe e sensivel a maiusculas/minusculas.
-- Caracteres especiais podem ser afectados pelo layout do teclado.
+Verifique a palavra-passe do ficheiro PFX. Tenha em atenção:
+- A palavra-passe é sensível a maiúsculas/minúsculas.
+- Caracteres especiais podem ser afetados pelo esquema do teclado.
 
-### "Ficheiro PFX danificado ou invalido"
+### "Ficheiro PFX danificado ou inválido"
 
 O ficheiro pode estar corrompido. Tente exportar novamente o certificado a partir do Windows Certificate Store ou do sistema onde o certificado foi criado.
 
-### "Certificado nao tem chave privada"
+### "Certificado não tem chave privada"
 
-O ficheiro PFX exportado nao incluia a chave privada. Ao exportar, certifique-se de que a opcao **"Exportar a chave privada"** esta seleccionada.
+O ficheiro PFX exportado não incluía a chave privada. Ao exportar, certifique-se de que a opção **"Exportar a chave privada"** está selecionada.
 
 ---
 
@@ -79,100 +79,100 @@ O ficheiro PFX exportado nao incluia a chave privada. Ao exportar, certifique-se
 
 ### "Erro ao assinar o ficheiro — ficheiro em uso"
 
-**Causa:** O ficheiro esta aberto noutro programa (ex: Autodesk Design Review).
+**Causa:** O ficheiro está aberto noutro programa (ex.: Autodesk Design Review).
 
-**Solucao:** Feche o ficheiro no outro programa antes de assinar.
+**Solução:** Feche o ficheiro no outro programa antes de assinar.
 
-### "Ficheiro ja esta assinado — nao e possivel re-assinar"
+### "Ficheiro já está assinado — não é possível re-assinar"
 
-**Causa:** O DWFX ja contem uma assinatura digital e o modo in-place nao permite multiplas assinaturas no mesmo ficheiro (por defeito).
+**Causa:** O DWFX já contém uma assinatura digital e o modo in-place não permite múltiplas assinaturas no mesmo ficheiro (por defeito).
 
-**Solucao:**
-- Active a opcao **Criar copia assinada** (Configuracoes › Seguranca), para trabalhar sempre sobre uma copia.
+**Solução:**
+- Ative a opção **Criar cópia assinada** (Configurações › Segurança), para trabalhar sempre sobre uma cópia.
 - Ou remova a assinatura existente antes de re-assinar.
 
-### "A TSA nao respondeu — assinatura sem carimbo do tempo"
+### "A TSA não respondeu — assinatura sem carimbo do tempo"
 
-**Causa:** O servidor TSA configurado nao esta acessivel (timeout, rede corporativa, firewall).
+**Causa:** O servidor TSA configurado não está acessível (timeout, rede corporativa, firewall).
 
 **Efeito:** A assinatura recua para XAdES-B-B (sem carimbo do tempo).
 
-**Solucoes:**
-- Verifique a ligacao a internet.
-- Em redes corporativas, confirme que o URL da TSA e acessivel atraves do proxy/firewall.
-- Experimente uma TSA alternativa (ex: `http://timestamp.multicert.com`).
-- Se a TSA continuar inacessivel e precisar de XAdES-T ou LT, contacte o administrador de rede.
+**Soluções:**
+- Verifique a ligação à internet.
+- Em redes corporativas, confirme que o URL da TSA está acessível através do proxy/firewall.
+- Experimente uma TSA alternativa (ex.: `http://timestamp.multicert.com`).
+- Se a TSA continuar inacessível e precisar de XAdES-T ou LT, contacte o administrador de rede.
 
 ### "XAdES-T em vez de XAdES-LT"
 
-**Causa:** A opcao **LTV** esta activa mas a consulta OCSP/CRL falhou (servidores inacessiveis, timeout).
+**Causa:** A opção **LTV** está ativa mas a consulta OCSP/CRL falhou (servidores inacessíveis, timeout).
 
-**Efeito:** O Alvara produz XAdES-T (com carimbo do tempo mas sem OCSP/CRL incorporados).
+**Efeito:** O Alvará produz XAdES-T (com carimbo do tempo mas sem OCSP/CRL incorporados).
 
-**Solucoes:**
-- Verifique a ligacao a internet.
-- Confirme que os URL OCSP e CRL do certificado (disponiveis na extensao AIA do certificado) sao acessiveis.
-- Consulte os detalhes do certificado para identificar os URL OCSP: `certutil -dump certificado.cer`.
+**Soluções:**
+- Verifique a ligação à internet.
+- Confirme que os URL de OCSP e CRL do certificado (disponíveis na extensão AIA do certificado) são acessíveis.
+- Consulte os detalhes do certificado para identificar os URL de OCSP: `certutil -dump certificado.cer`.
 
 ---
 
 ## Problemas com ficheiros ASiC-S
 
-### "O ficheiro .asics nao e reconhecido pelo portal BIM"
+### "O ficheiro .asics não é reconhecido pelo portal BIM"
 
-**Causa:** O portal pode nao suportar o formato ASiC-S, ou a validacao interna do portal falha por razoes especificas.
+**Causa:** O portal pode não suportar o formato ASiC-S, ou a validação interna do portal falha por razões específicas.
 
-**Verificacoes:**
-1. Valide o `.asics` num validador de referencia: **EU DSS** (ec.europa.eu/digital-building-blocks/DSS) ou **Autenticacao.gov**.
-2. Confirme que o nivel de assinatura e XAdES-T ou superior (o portal pode rejeitar XAdES-B-B).
-3. Confirme que a TSA utilizada e qualificada e listada na EU Trust Service List.
-4. Contacte o suporte do portal com o resultado da validacao DSS.
+**Verificações:**
+1. Valide o `.asics` num validador de referência: **EU DSS** (ec.europa.eu/digital-building-blocks/DSS) ou **Autenticação.gov**.
+2. Confirme que o nível de assinatura é XAdES-T ou superior (o portal pode rejeitar XAdES-B-B).
+3. Confirme que a TSA utilizada é qualificada e listada na EU Trust Service List.
+4. Contacte o suporte do portal com o resultado da validação DSS.
 
-### "O ficheiro .asics nao abre no Autodesk Design Review"
+### "O ficheiro .asics não abre no Autodesk Design Review"
 
-Este comportamento e esperado. O Autodesk Design Review abre ficheiros `.dwfx` nativos, nao contentores ASiC-S. Para revisao no Design Review, utilize o modo padrão (desactivando a opcao XAdES para DWFX nas Configuracoes).
+Este comportamento é esperado. O Autodesk Design Review abre ficheiros `.dwfx` nativos, não contentores ASiC-S. Para revisão no Design Review, utilize o modo padrão (desativando a opção XAdES para DWFX nas Configurações).
 
-Para submissao legal, utilize o `.asics`; para revisao interna, utilize o `.dwfx` nativo.
+Para submissão legal, utilize o `.asics`; para revisão interna, utilize o `.dwfx` nativo.
 
 ---
 
-## Problemas de validacao
+## Problemas de validação
 
 ### "Erro de rede ao validar (timeout 15 s)"
 
-**Causa:** Os servidores OCSP/CRL da autoridade certificadora nao respondem dentro do timeout.
+**Causa:** Os servidores OCSP/CRL da autoridade certificadora não respondem dentro do limite de tempo.
 
-**Solucoes:**
-- Verifique a ligacao a internet.
-- Em redes corporativas, confirme que os servidores OCSP/CRL sao acessiveis.
-- A validacao nao e bloqueante — pode continuar a trabalhar e tentar mais tarde.
+**Soluções:**
+- Verifique a ligação à internet.
+- Em redes corporativas, confirme que os servidores OCSP/CRL são acessíveis.
+- A validação não é bloqueante — pode continuar a trabalhar e tentar mais tarde.
 
-### "Cadeia de certificacao nao reconhecida"
+### "Cadeia de certificação não reconhecida"
 
-**Causa:** Os certificados de raiz e intermedio da autoridade emissora nao estao instalados no Windows.
+**Causa:** Os certificados de raiz e intermédios da autoridade emissora não estão instalados no Windows.
 
-**Solucao para CC portugues:** Instale os certificados raiz da SCEE (Sistema de Certificacao Electronica do Estado) disponiveis em [pki.cartaodecidadao.pt](https://pki.cartaodecidadao.pt).
+**Solução para CC português:** Instale os certificados raiz da SCEE (Sistema de Certificação Eletrónica do Estado) disponíveis em [pki.cartaodecidadao.pt](https://pki.cartaodecidadao.pt).
 
 ---
 
-## Recolher informacao de diagnostico
+## Recolher informação de diagnóstico
 
-Se o problema persistir, recolha informacao de diagnostico para suporte:
+Se o problema persistir, recolha informação de diagnóstico para suporte:
 
 ```powershell
-# Versao do .NET instalada
+# Versão do .NET instalada
 dotnet --list-runtimes
 
-# Versao do Windows
+# Versão do Windows
 winver
 
-# Logs da aplicacao
+# Registos da aplicação
 Get-Content "$env:APPDATA\Alvara\audit.log" -Tail 50
 ```
 
-Reporte o problema em [GitHub Issues](../../issues) com:
-- Descricao detalhada do problema
-- Sistema operativo e versao do Windows
-- Versao do Alvara
+Comunique o problema em [GitHub Issues](../../issues) com:
+- Descrição detalhada do problema
+- Sistema operativo e versão do Windows
+- Versão do Alvará
 - Mensagem de erro completa
-- Output dos comandos de diagnostico acima
+- Saída dos comandos de diagnóstico acima
