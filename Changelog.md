@@ -4,6 +4,20 @@ Todas as alterações relevantes são documentadas neste ficheiro, seguindo o fo
 
 ---
 
+## [1.0.5.2] — 2026-03-28
+
+### Corrigido
+
+- **Janela de consentimento — tema escuro** — as caixas informativas (dados recolhidos / não recolhidos) tinham fundos com cores fixas claras (`#E7F5FF`, `#FFF9DB`) ilegíveis no tema escuro; substituídas por `SukiCardBackground` (recurso dinâmico que se adapta ao tema); borda completa adicionada para visibilidade em ambos os temas; cor do subtítulo migrada para `SukiLowText`
+
+### Documentação
+
+- **Wiki** — referências a OPC (*Open Packaging Convention*) substituídas por «assinatura nativa DWFX»
+- **Wiki** — referências à Portaria 71-B/2024 removidas
+- **Wiki** — referências ao Reg. (UE) 1025/2012 e às normas ETSI EN 319 removidas; textos simplificados sem perda de precisão técnica
+
+---
+
 ## [1.0.5.0] — 2026-03-23
 
 ### Adicionado

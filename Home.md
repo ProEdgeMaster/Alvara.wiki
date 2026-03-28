@@ -40,7 +40,7 @@
 
 ## Versão atual
 
-**1.0.5.1** — consulte o [Changelog](Changelog) para o historial completo.
+**1.0.5.2** — consulte o [Changelog](Changelog) para o historial completo.
 
 ---
 
