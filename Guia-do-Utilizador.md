@@ -92,7 +92,7 @@ Antes de assinar, escolha o modo no seletor que aparece acima do botão:
 2. O ficheiro resultante é compatível com Autodesk Design Review.
 
 **Modo XAdES + ASiC-S** (requer ativação em Ferramentas › Configurações › Segurança):
-1. O ficheiro original é incluído num contentor ZIP conforme ETSI EN 319 162-1.
+1. O ficheiro original é incluído num contentor ZIP ASiC-S.
 2. É obtido carimbo do tempo RFC 3161 da TSA configurada (XAdES-T).
 3. Se LTV ativo, são incorporadas respostas OCSP e listas CRL (XAdES-LT).
 4. O ficheiro resultante tem extensão `.asics`.
@@ -133,7 +133,7 @@ O separador **Validar** suporta ficheiros ASiC-S (.asics), PDF e DWFX.
 | **DWFX VÁLIDA** (verde) | Pacote íntegro, cadeia X.509 válida |
 | **DWFX INVÁLIDA** (vermelho) | Pacote alterado ou cadeia inválida |
 
-Após a validação, clique em **Relatório de Conformidade** para gerar um HTML com SHA-256, nível eIDAS, OCSP, PDF/A e enquadramento legal (DL 10/2024, Portaria 71-A/2024, Reg. (UE) 1025/2012 / ETSI EN 319).
+Após a validação, clique em **Relatório de Conformidade** para gerar um HTML com SHA-256, nível eIDAS, OCSP, PDF/A e enquadramento legal (DL 10/2024, Portaria 71-A/2024).
 
 > A validação requer ligação à internet para OCSP/CRL. Em redes corporativas, verifique se estes endereços estão acessíveis.
 
@@ -176,7 +176,7 @@ O separador **Links** no menu lateral contém ligações agrupadas por categoria
 |---|---|
 | **Validação** | Portal Autenticação.gov, EU DSS Webapp, EU Trust Service List |
 | **Cartão de Cidadão** | Portal autenticacao.gov.pt, download do middleware |
-| **Legislação** | DL 10/2024, Portaria 71-A/2024, Reg. eIDAS 910/2014, **Reg. 1025/2012** (normas harmonizadas ETSI EN 319) |
+| **Legislação** | DL 10/2024, Portaria 71-A/2024, Reg. eIDAS 910/2014 |
 | **TSA / CA** | Multicert, DigitalSign |
 
 ---

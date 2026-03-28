@@ -11,7 +11,7 @@ O Alvará oferece **dois modos de assinatura distintos para ficheiros DWFX**. A 
 | **Ativo por defeito** | Sim | Não — requer ativação |
 | **Ficheiro resultante** | `.dwfx` (ficheiro original modificado) | `.asics` (contentor ZIP com o DWFX original dentro) |
 | **Abre no Autodesk Design Review** | Sim | Não diretamente — o DWFX está dentro do `.asics` |
-| **Norma harmonizada (Reg. 1025/2012)** | Não | Sim — ETSI EN 319 132 + EN 319 162 |
+| **Conforme eIDAS (formatos AdES)** | Não | Sim — XAdES + ASiC-S |
 | **Conforme Portaria 71-A/2024** | Não | Sim (com TSA ativa) |
 | **Conforme eIDAS (Art. 26/42)** | Parcialmente | Sim |
 | **Carimbo do tempo** | Não | Sim (RFC 3161, TSA qualificada) |
@@ -77,7 +77,7 @@ O `.asics` é um ficheiro ZIP. O **7-Zip** abre-o diretamente sem renomear (cliq
 Utilize o [validador DSS da Comissão Europeia](https://ec.europa.eu/digital-building-blocks/DSS/webapp/validation) ou o portal [Autenticação.gov](https://www.autenticacao.gov.pt/validacao-de-assinaturas). Estes validadores reconhecem XAdES/ASiC-S e indicam o nível de conformidade obtido.
 
 **O portal municipal aceita `.asics`?**
-Portais conformes com o DL 10/2024 e a Portaria 71-A/2024 devem aceitar `.asics`. Se um portal específico tiver dúvidas, contacte o serviço de apoio do município e indique que o formato é ETSI EN 319 162-1 (ASiC-S) com XAdES-LT.
+Portais conformes com o DL 10/2024 e a Portaria 71-A/2024 devem aceitar `.asics`. Se um portal específico tiver dúvidas, contacte o serviço de apoio do município e indique que o formato é ASiC-S com XAdES-LT.
 
 ---
 

@@ -29,7 +29,7 @@
 - **Assinatura em lote** — vários ficheiros em simultâneo (.pdf, .dwfx, .ifc, .docx); escolha de modo DWFX por sessão
 - **Validar assinaturas** — separador *Validar* com validação completa via EU DSS (XAdES/PAdES, qualificação eIDAS, LTV) + validação nativa DWFX, verificação OCSP em tempo real e detecção local de conformidade PDF/A
 - **Validar em lote** — separador *Validar Lote*: múltiplos ficheiros, relatório individual por ficheiro e relatório consolidado HTML
-- **Relatório de Conformidade** — HTML auto-contido por ficheiro com SHA-256, nível eIDAS, OCSP, PDF/A, enquadramento DL 10/2024 / Portaria 71-A/2024 / Reg. (UE) 1025/2012 (ETSI EN 319)
+- **Relatório de Conformidade** — HTML auto-contido por ficheiro com SHA-256, nível eIDAS, OCSP, PDF/A e enquadramento DL 10/2024 / Portaria 71-A/2024
 - **Explorador ASiC-S** — inspecionar e extrair conteúdos de contentores .asics
 - **Anexar PDF** — anexar documentos complementares a um ficheiro PDF principal
 - **Certificados suportados** — Cartão de Cidadão, PFX/P12, Windows Certificate Store (incl. Autenticação.gov)

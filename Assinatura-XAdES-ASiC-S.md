@@ -11,13 +11,13 @@ O Alvará implementa dois mecanismos de assinatura distintos:
 | Mecanismo | Ficheiros | Norma | Compatibilidade |
 |---|---|---|---|
 | **Assinatura nativa** | DWFX (predefinição) | ECMA-376 | Autodesk Design Review |
-| **XAdES + ASiC-S** | IFC (sempre), DWFX (opcional), PDF | ETSI EN 319 132, ETSI EN 319 162, ETSI EN 319 122 | Portais BIM eIDAS, validadores XAdES/PAdES |
+| **XAdES + ASiC-S** | IFC (sempre), DWFX (opcional), PDF | XAdES / PAdES / ASiC-S | Portais BIM eIDAS, validadores XAdES/PAdES |
 
 ---
 
 ## Contentor ASiC-S (Associated Signature Containers)
 
-O formato **ASiC-S** (ETSI EN 319 162-1) é um contentor ZIP com estrutura normalizada:
+O formato **ASiC-S** é um contentor ZIP com estrutura normalizada:
 
 ```
 ficheiro.asics  (ZIP)

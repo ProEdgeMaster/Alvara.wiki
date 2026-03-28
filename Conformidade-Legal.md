@@ -35,13 +35,13 @@ A **Portaria 71-A/2024** define os **requisitos técnicos para a assinatura elet
 | Requisito | Especificação |
 |---|---|
 | Algoritmo de digest | SHA-256 ou superior |
-| Formato de assinatura | XAdES (ETSI EN 319 132), PAdES (ETSI EN 319 142), CAdES (ETSI EN 319 122), JAdES |
-| Contentor | ASiC-S (ETSI EN 319 162-1) |
+| Formato de assinatura | XAdES, PAdES, CAdES, JAdES |
+| Contentor | ASiC-S |
 | Nível mínimo | BASELINE-T (com carimbo do tempo qualificado) |
 | TSA | Qualificada, listada na EU Trust Service List |
 | Nível recomendado | XAdES-LT / BASELINE-LT (com OCSP/CRL incorporados) |
 
-Os formatos exigidos pela Portaria 71-A/2024 são normas harmonizadas ao abrigo do Reg. (UE) n.º 1025/2012, pelo que a sua adoção confere **presunção de conformidade com o eIDAS**.
+A adoção dos formatos exigidos pela Portaria 71-A/2024 confere **presunção de conformidade com o eIDAS**.
 
 O Alvará implementa todos estes requisitos na sua pipeline de assinatura XAdES + ASiC-S.
 
@@ -76,32 +76,6 @@ O Alvará utiliza por predefinição a TSA da AMA, qualificada e listada na EU T
 
 ---
 
-## Regulamento (UE) n.º 1025/2012 — Normalização europeia
-
-O **Reg. (UE) n.º 1025/2012** estabelece o **quadro europeu de normalização** e define o mecanismo pelo qual a Comissão Europeia emite mandatos de normalização ao ETSI, CEN e CENELEC.
-
-### Relevância para assinaturas digitais
-
-Ao abrigo deste regulamento, o ETSI publicou a **série EN 319** de normas harmonizadas para assinaturas eletrónicas avançadas (AdES). Estas normas:
-
-- São **obrigatoriamente aceites** por todos os Estados-Membros.
-- Conferem **presunção de conformidade** com os requisitos do eIDAS.
-- São referenciadas explicitamente pela **Portaria 71-A/2024** como os formatos exigidos.
-
-### Normas ETSI EN 319 aplicáveis
-
-| Norma | Formato | Aplicação no Alvará |
-|---|---|---|
-| ETSI EN 319 102-1 | Validação AdES | Motor de validação EU DSS (relatórios de conformidade) |
-| ETSI EN 319 122-1 | CAdES | Assinaturas em formato CAdES (PDF PAdES subjacente) |
-| ETSI EN 319 132-1 | XAdES baseline | Assinatura DWFX/IFC em modo XAdES + ASiC-S |
-| ETSI EN 319 142-1 | PAdES baseline | Assinatura PDF (visível/invisível) |
-| ETSI EN 319 162-1 | ASiC-S | Contentor de assinatura (.asics) para DWFX/IFC |
-
-### Assinatura nativa DWFX e Reg. 1025/2012
-
-A assinatura nativa DWFX (incorporada no ficheiro .dwfx) **não está abrangida por nenhuma norma ETSI EN 319** e, por conseguinte, não goza da presunção de conformidade com o eIDAS conferida pelo Reg. 1025/2012. Para efeitos de conformidade regulatória plena, recomenda-se o modo **XAdES + ASiC-S**.
-
 ---
 
 ## Matriz de conformidade
@@ -110,9 +84,8 @@ A assinatura nativa DWFX (incorporada no ficheiro .dwfx) **não está abrangida 
 |---|:---:|:---:|:---:|:---:|
 | Assinatura eletrónica avançada (Art. 26 eIDAS) | Sim | Sim | Sim | Sim |
 | Digest SHA-256 | Sim | Sim | Sim | Sim |
-| Formato XAdES (ETSI EN 319 132) | Não | Sim | Sim | Sim |
-| Contentor ASiC-S (ETSI EN 319 162) | Não | Sim | Sim | Sim |
-| Norma harmonizada Reg. 1025/2012 | Não | Sim | Sim | Sim |
+| Formato XAdES | Não | Sim | Sim | Sim |
+| Contentor ASiC-S | Não | Sim | Sim | Sim |
 | Carimbo do tempo qualificado (Art. 42 eIDAS) | Não | Não | Sim | Sim |
 | Prova de não revogação incorporada (LTV) | Não | Não | Não | Sim |
 | Portaria 71-A/2024 (nível mínimo) | Não | Não | Sim | Sim |
@@ -130,7 +103,7 @@ O Alvará gera **Relatórios de Conformidade** em HTML auto-contido para cada fi
 - Nível eIDAS da assinatura e classificação Portaria 71-A/2024
 - Dados do certificado e estado de revogação OCSP em tempo real
 - Conformidade PDF/A (ISO 19005)
-- Enquadramento legal completo: eIDAS, DL 10/2024, Portaria 71-A/2024, **Reg. (UE) 1025/2012 / ETSI EN 319**
+- Enquadramento legal completo: eIDAS, DL 10/2024, Portaria 71-A/2024
 - Conclusões estruturadas com verificações ponto a ponto
 
 Para **validação em lote**, o separador *Validar Lote* processa múltiplos ficheiros e gera um **relatório consolidado** com tabela-resumo e secções expansíveis por documento.
@@ -144,7 +117,7 @@ Para **validação em lote**, o separador *Validar Lote* processa múltiplos fic
 - Ativar **XAdES + ASiC-S** para DWFX (Ferramentas › Configurações › Segurança).
 - Manter **TSA configurada** (padrão: AMA).
 - Manter **LTV ativo** (padrão).
-- Resultado: ficheiro `.asics` com XAdES-LT, conforme DL 10/2024, Portaria 71-A/2024 e ETSI EN 319 132/162.
+- Resultado: ficheiro `.asics` com XAdES-LT, conforme DL 10/2024 e Portaria 71-A/2024.
 
 ### Revisão interna / partilha com equipa
 
@@ -167,12 +140,6 @@ Para **validação em lote**, o separador *Validar Lote* processa múltiplos fic
 | DL 10/2024 | [DRE — Decreto-Lei 10/2024](https://diariodarepublica.pt/dr/detalhe/decreto-lei/10-2024-867048188) |
 | Portaria 71-A/2024 | [DRE — Portaria 71-A/2024](https://diariodarepublica.pt/dr/detalhe/portaria/71-a-2024-853867971) |
 | Regulamento eIDAS | [EUR-Lex — Reg. (UE) 910/2014](https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32014R0910) |
-| Reg. Normalização | [EUR-Lex — Reg. (UE) 1025/2012](https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32012R1025) |
-| XAdES baseline | [ETSI EN 319 132-1](https://www.etsi.org/deliver/etsi_en/319100_319199/31913201/) |
-| PAdES baseline | [ETSI EN 319 142-1](https://www.etsi.org/deliver/etsi_en/319100_319199/31914201/) |
-| CAdES baseline | [ETSI EN 319 122-1](https://www.etsi.org/deliver/etsi_en/319100_319199/31912201/) |
-| ASiC-S | [ETSI EN 319 162-1](https://www.etsi.org/deliver/etsi_en/319100_319199/31916201/) |
-| Validação AdES | [ETSI EN 319 102-1](https://www.etsi.org/deliver/etsi_en/319100_319199/31910201/) |
 | RFC 3161 (TSA) | [IETF RFC 3161](https://tools.ietf.org/html/rfc3161) |
 | EU Trust Service List | [ec.europa.eu/tools/lotl](https://eidas.ec.europa.eu/efts/browser/screen/tLBrowser) |
 

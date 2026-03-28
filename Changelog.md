@@ -105,7 +105,7 @@ Todas as alterações relevantes são documentadas neste ficheiro, seguindo o fo
 
 ### Adicionado
 
-- **Assinatura IFC** — suporte completo para ficheiros `.ifc` com XAdES-LT + ASiC-S (ETSI EN 319 162-1)
+- **Assinatura IFC** — suporte completo para ficheiros `.ifc` com XAdES-LT + ASiC-S
 - **Assinatura DWFX com XAdES + ASiC-S** — nova opção em Configurações › Segurança
 - **Configuração da TSA** — campo editável com suporte para AMA, Multicert, DigitalSign e outras TSAs qualificadas EU
 - **Opção LTV** — incorporação de OCSP/CRL no contentor ASiC-S para validação a longo prazo
