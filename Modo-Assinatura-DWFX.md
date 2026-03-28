@@ -26,7 +26,7 @@ O Alvará oferece **dois modos de assinatura distintos para ficheiros DWFX**. A 
 
 - O ficheiro é para **revisão interna**, coordenação de equipa ou arquivo de trabalho.
 - O destinatário vai **abrir o ficheiro no Autodesk Design Review** e precisa de verificar a assinatura visualmente nessa aplicação.
-- **Não** vai submeter o ficheiro a um portal de licenciamento municipal.
+- **Não** vai submeter o ficheiro a um portal de licenciamento municipal, sem a devida aprovação.
 
 > O ficheiro resultante é um `.dwfx`, abre diretamente no Design Review e a assinatura é visível no painel de propriedades da aplicação.
 
