@@ -1,6 +1,6 @@
 # Alvará — Wiki
 
-**Alvará** é uma aplicação desktop gratuita para Windows que permite assinar e validar digitalmente ficheiros de projeto de construção — **DWFX**, **IFC** e **PDF** — em conformidade com o **DL 10/2024**, a **Portaria 71-A/2024**, o **Regulamento eIDAS (UE) 910/2014** e as **normas harmonizadas ETSI EN 319** ao abrigo do **Reg. (UE) n.º 1025/2012**.
+**Alvará** é uma aplicação desktop gratuita para Windows que permite assinar e validar digitalmente ficheiros de projeto de construção — **DWFX**, **IFC** e **PDF** — em conformidade com o **DL 10/2024** e a **Portaria 71-A/2024**.
 
 ---
 

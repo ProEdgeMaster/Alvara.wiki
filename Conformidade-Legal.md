@@ -1,6 +1,6 @@
 # Conformidade Legal e Normativa
 
-Esta página descreve o enquadramento legal e normativo que fundamenta o Alvará, com particular ênfase no Decreto-Lei 10/2024, nas Portarias complementares, no Regulamento eIDAS e nas normas harmonizadas ETSI EN 319 ao abrigo do Regulamento (UE) n.º 1025/2012.
+Esta página descreve o enquadramento legal e normativo que fundamenta o Alvará, com particular ênfase no Decreto-Lei 10/2024 e nas Portarias complementares.
 
 ---
 
