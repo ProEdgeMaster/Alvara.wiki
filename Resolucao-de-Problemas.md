@@ -23,7 +23,7 @@ winget install Microsoft.DotNet.DesktopRuntime.10 --architecture x64
 **Solução:** Clique em **Mais informações** e depois em **Executar mesmo assim**. O executável está assinado com Authenticode — pode verificar com:
 
 ```powershell
-Get-AuthenticodeSignature "Alvara-1.0.4.0-Setup.exe"
+Get-AuthenticodeSignature "Alvara-1.0.5.2-Setup.exe"
 ```
 
 ---
